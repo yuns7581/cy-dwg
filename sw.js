@@ -1,5 +1,5 @@
-// DWG 快速預覽 C1.3 — 離線快取（改版時一定要改 CACHE 名稱）
-const CACHE='cy-dwg-C1.3';
+// DWG 快速預覽 C1.4 — 離線快取（改版時一定要改 CACHE 名稱）
+const CACHE='cy-dwg-C1.4';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
